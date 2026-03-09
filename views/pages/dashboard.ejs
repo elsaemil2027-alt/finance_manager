@@ -1,0 +1,103 @@
+<%- include("../partials/layout-top") %>
+
+<section class="hero reveal">
+  <div>
+    <p class="eyebrow">Money Command Center</p>
+    <h2>Track smarter, spend sharper, save faster.</h2>
+    <p>Everything from cash flow and recurring payments to monthly trends in one professional dashboard.</p>
+  </div>
+</section>
+
+<section class="grid metrics">
+  <article class="card metric tilt reveal">
+    <p>Total Income</p>
+    <h3 class="count-up" data-value="<%= data.totals.income %>"><%= data.format.currency(data.totals.income) %></h3>
+  </article>
+  <article class="card metric tilt reveal">
+    <p>Total Expense</p>
+    <h3 class="count-up" data-value="<%= data.totals.expense %>"><%= data.format.currency(data.totals.expense) %></h3>
+  </article>
+  <article class="card metric tilt reveal">
+    <p>Net Balance</p>
+    <h3 class="count-up <%= data.balance >= 0 ? 'good' : 'bad' %>" data-value="<%= data.balance %>"><%= data.format.currency(data.balance) %></h3>
+  </article>
+  <article class="card metric tilt reveal">
+    <p>Recurring Entries</p>
+    <h3><%= data.recurringCount %></h3>
+  </article>
+</section>
+
+<section class="grid two-columns">
+  <article class="card reveal">
+    <div class="section-title">
+      <h3>Recent Transactions</h3>
+      <a href="/transactions">Manage</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% data.recentTransactions.forEach(function(tx) { %>
+            <tr>
+              <td><%= data.format.date(tx.date) %></td>
+              <td><%= tx.description %></td>
+              <td><%= tx.category %></td>
+              <td><span class="pill <%= tx.type %>"><%= tx.type %></span></td>
+              <td><%= data.format.currency(tx.amount) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <div class="section-title">
+      <h3>Top Spending Categories</h3>
+    </div>
+    <div class="stack">
+      <% if (data.topCategories.length === 0) { %>
+        <p class="muted">No expenses tracked yet.</p>
+      <% } %>
+      <% data.topCategories.forEach(function(item) { %>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span><%= item.category %></span>
+            <strong><%= data.format.currency(item.total) %></strong>
+          </div>
+          <div class="bar">
+            <span
+              class="progress-fill"
+              data-width="<%= Math.min(100, (item.total / data.topCategories[0].total) * 100) %>"
+            ></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<section class="card reveal">
+  <div class="section-title">
+    <h3>Last 6 Months Trend</h3>
+  </div>
+  <div class="trend-grid">
+    <% data.monthlyTrend.forEach(function(point) { %>
+      <div class="trend-item">
+        <p><%= point.key %></p>
+        <strong class="<%= point.net >= 0 ? 'good' : 'bad' %>"><%= data.format.currency(point.net) %></strong>
+        <small>Income <%= data.format.currency(point.income) %> / Expense <%= data.format.currency(point.expense) %></small>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include("../partials/layout-bottom") %>

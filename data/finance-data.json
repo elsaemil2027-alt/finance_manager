@@ -1,0 +1,82 @@
+{
+  "transactions": [
+    {
+      "id": "tx-1",
+      "date": "2026-03-02",
+      "type": "income",
+      "category": "Salary",
+      "description": "Monthly salary",
+      "amount": 4200,
+      "recurring": true
+    },
+    {
+      "id": "tx-2",
+      "date": "2026-03-03",
+      "type": "expense",
+      "category": "Rent",
+      "description": "Apartment rent",
+      "amount": 1400,
+      "recurring": true
+    },
+    {
+      "id": "tx-4",
+      "date": "2026-03-05",
+      "type": "expense",
+      "category": "Transport",
+      "description": "Fuel and metro",
+      "amount": 90,
+      "recurring": false
+    },
+    {
+      "id": "tx-5",
+      "date": "2026-03-06",
+      "type": "income",
+      "category": "Freelance",
+      "description": "UI design gig",
+      "amount": 550,
+      "recurring": false
+    },
+    {
+      "id": "tx-1773063627617-8212",
+      "date": "2026-01-01",
+      "type": "expense",
+      "category": "Rent",
+      "description": "Rent payment",
+      "amount": 25000,
+      "recurring": true
+    }
+  ],
+  "budgets": [
+    {
+      "id": "bg-1",
+      "category": "Groceries",
+      "limit": 450
+    },
+    {
+      "id": "bg-2",
+      "category": "Transport",
+      "limit": 200
+    },
+    {
+      "id": "bg-3",
+      "category": "Entertainment",
+      "limit": 180
+    }
+  ],
+  "goals": [
+    {
+      "id": "gl-1",
+      "name": "Emergency Fund",
+      "target": 10000,
+      "current": 3200,
+      "dueDate": "2026-12-31"
+    },
+    {
+      "id": "gl-2",
+      "name": "Vacation",
+      "target": 3000,
+      "current": 900,
+      "dueDate": "2026-09-01"
+    }
+  ]
+}

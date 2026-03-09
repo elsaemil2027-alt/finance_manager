@@ -1,0 +1,66 @@
+<%- include("../partials/layout-top") %>
+
+<section class="section-head reveal">
+  <div>
+    <p class="eyebrow">Savings Goals</p>
+    <h2>Build goals and track progress with contribution actions.</h2>
+  </div>
+</section>
+
+<section class="grid two-columns">
+  <article class="card reveal">
+    <h3>Create Goal</h3>
+    <form action="/goals/add" method="post" class="form-grid">
+      <label>
+        Goal Name
+        <input type="text" name="name" placeholder="Emergency Fund" required />
+      </label>
+      <label>
+        Target Amount
+        <input type="number" name="target" min="0" step="0.01" required />
+      </label>
+      <label>
+        Current Saved
+        <input type="number" name="current" min="0" step="0.01" value="0" required />
+      </label>
+      <label>
+        Target Date
+        <input type="date" name="dueDate" required />
+      </label>
+      <button class="btn btn-primary full" type="submit">Add Goal</button>
+    </form>
+  </article>
+
+  <article class="card reveal">
+    <h3>Contribute Tip</h3>
+    <p class="muted">Use small weekly contributions to build momentum. Every goal card below has a quick contribute action.</p>
+  </article>
+</section>
+
+<section class="grid cards-2">
+  <% if (data.goals.length === 0) { %>
+    <p class="muted">No goals created yet.</p>
+  <% } %>
+  <% data.goals.forEach(function(goal) { %>
+    <article class="card reveal">
+      <div class="section-title">
+        <h3><%= goal.name %></h3>
+        <form action="/goals/<%= goal.id %>/delete" method="post">
+          <button type="submit" class="btn btn-mini danger">Delete</button>
+        </form>
+      </div>
+      <p>Target: <strong><%= data.format.currency(goal.target) %></strong></p>
+      <p>Saved: <strong><%= data.format.currency(goal.current) %></strong></p>
+      <p>Due: <strong><%= data.format.date(goal.dueDate) %></strong></p>
+      <div class="bar">
+        <span class="progress-fill" data-width="<%= goal.progress %>"></span>
+      </div>
+      <form action="/goals/<%= goal.id %>/contribute" method="post" class="inline-form">
+        <input type="number" name="amount" min="0" step="0.01" placeholder="Contribution amount" required />
+        <button type="submit" class="btn btn-mini">Contribute</button>
+      </form>
+    </article>
+  <% }) %>
+</section>
+
+<%- include("../partials/layout-bottom") %>

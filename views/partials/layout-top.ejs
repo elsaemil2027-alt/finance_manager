@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Personal Finance Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <canvas id="bgCanvas"></canvas>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Finance Pilot</h1>
+            <p>Personal Finance Tracker</p>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="/" class="<%= page === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+          <a href="/transactions" class="<%= page === 'transactions' ? 'active' : '' %>">Transactions</a>
+          <a href="/budgets" class="<%= page === 'budgets' ? 'active' : '' %>">Budgets</a>
+          <a href="/goals" class="<%= page === 'goals' ? 'active' : '' %>">Goals</a>
+          <a href="/insights" class="<%= page === 'insights' ? 'active' : '' %>">Insights</a>
+        </nav>
+
+        <form action="/api/seed" method="post" class="reset-form">
+          <button type="submit" class="btn btn-ghost">Reset Demo Data</button>
+        </form>
+        <a href="/api/export" class="btn btn-export">Export JSON</a>
+      </aside>
+
+      <main class="content">

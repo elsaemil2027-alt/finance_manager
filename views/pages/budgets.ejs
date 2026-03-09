@@ -1,0 +1,54 @@
+<%- include("../partials/layout-top") %>
+
+<section class="section-head reveal">
+  <div>
+    <p class="eyebrow">Budget Planner</p>
+    <h2>Control category limits before spending controls you.</h2>
+  </div>
+</section>
+
+<section class="grid two-columns">
+  <article class="card reveal">
+    <h3>Add or Update Budget</h3>
+    <form action="/budgets/add" method="post" class="form-grid">
+      <label>
+        Category
+        <input type="text" name="category" placeholder="Groceries, Rent, Entertainment..." required />
+      </label>
+      <label>
+        Limit
+        <input type="number" name="limit" min="0" step="0.01" required />
+      </label>
+      <button class="btn btn-primary full" type="submit">Save Budget</button>
+    </form>
+  </article>
+
+  <article class="card reveal">
+    <h3>Budget Health</h3>
+    <p class="muted">Progress bars update automatically from your expense transactions.</p>
+  </article>
+</section>
+
+<section class="grid cards-3">
+  <% if (data.budgets.length === 0) { %>
+    <p class="muted">No budgets set yet.</p>
+  <% } %>
+  <% data.budgets.forEach(function(item) { %>
+    <article class="card reveal">
+      <div class="section-title">
+        <h3><%= item.category %></h3>
+        <form action="/budgets/<%= item.id %>/delete" method="post">
+          <button class="btn btn-mini danger" type="submit">Delete</button>
+        </form>
+      </div>
+      <p>Limit: <strong><%= data.format.currency(item.limit) %></strong></p>
+      <p>Spent: <strong><%= data.format.currency(item.spent) %></strong></p>
+      <p>Remaining: <strong class="<%= item.remaining >= 0 ? 'good' : 'bad' %>"><%= data.format.currency(item.remaining) %></strong></p>
+      <div class="bar">
+        <span class="progress-fill" data-width="<%= item.percent %>"></span>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<%- include("../partials/layout-bottom") %>

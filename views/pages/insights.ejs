@@ -1,0 +1,65 @@
+<%- include("../partials/layout-top") %>
+
+<section class="section-head reveal">
+  <div>
+    <p class="eyebrow">Intelligence Layer</p>
+    <h2>Read your money behavior, then optimize it.</h2>
+  </div>
+</section>
+
+<section class="grid metrics">
+  <article class="card metric reveal">
+    <p>Savings Rate</p>
+    <h3 class="<%= data.savingsRate >= 20 ? 'good' : 'bad' %>"><%= data.savingsRate.toFixed(1) %>%</h3>
+  </article>
+  <article class="card metric reveal">
+    <p>Avg Monthly Net</p>
+    <h3><%= data.format.currency(data.avgNet) %></h3>
+  </article>
+  <article class="card metric reveal">
+    <p>Projected Yearly Savings</p>
+    <h3><%= data.format.currency(data.projectedYearlySavings) %></h3>
+  </article>
+  <article class="card metric reveal">
+    <p>Top Expense Category</p>
+    <h3><%= data.topExpenseCategory.category %></h3>
+  </article>
+</section>
+
+<section class="grid two-columns">
+  <article class="card reveal">
+    <h3>Expense Distribution</h3>
+    <div class="stack">
+      <% if (data.spendingByCategory.length === 0) { %>
+        <p class="muted">No category data yet.</p>
+      <% } %>
+      <% data.spendingByCategory.forEach(function(item) { %>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span><%= item.category %></span>
+            <strong><%= data.format.currency(item.total) %></strong>
+          </div>
+          <div class="bar">
+            <span
+              class="progress-fill"
+              data-width="<%= Math.min(100, (item.total / data.spendingByCategory[0].total) * 100) %>"
+            ></span>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+  <article class="card reveal">
+    <h3>12-Month Net Trend</h3>
+    <div class="trend-grid">
+      <% data.trend.forEach(function(row) { %>
+        <div class="trend-item">
+          <p><%= row.key %></p>
+          <strong class="<%= row.net >= 0 ? 'good' : 'bad' %>"><%= data.format.currency(row.net) %></strong>
+        </div>
+      <% }) %>
+    </div>
+  </article>
+</section>
+
+<%- include("../partials/layout-bottom") %>
